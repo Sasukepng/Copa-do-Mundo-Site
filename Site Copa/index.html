@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Copa do Mundo 2026</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- CSS Personalizado -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Fundo animado com partículas */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                repeating-linear-gradient(45deg, rgba(255,255,255,0.05) 0px, rgba(255,255,255,0.05) 2px, transparent 2px, transparent 8px);
+            pointer-events: none;
+            z-index: 0;
+            animation: backgroundShift 10s ease-in-out infinite;
+        }
+
+        @keyframes backgroundShift {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        /* Partículas flutuantes */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            animation: float linear infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Container principal com fundo semi-transparente */
+        .container, section {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Hero Section com imagem da Copa 2026 */
+        .hero-section {
+            position: relative;
+            height: 100vh;
+            min-height: 600px;
+            background-image: url('https://upload.wikimedia.org/wikipedia/en/thumb/e/ed/2026_FIFA_World_Cup_logo.svg/1200px-2026_FIFA_World_Cup_logo.svg.png');
+            background-size: 40% auto;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-color: rgba(0,0,0,0.5);
+            background-blend-mode: overlay;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            margin-top: 56px;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(26, 58, 95, 0.8), rgba(118, 75, 162, 0.8));
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            color: white;
+            padding: 20px;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero-content .btn {
+            padding: 12px 30px;
+            font-size: 1.2rem;
+            margin: 10px;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .navbar {
+            background: rgba(26, 58, 95, 0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+        
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .carousel-item img {
+            height: 500px;
+            object-fit: cover;
+            filter: brightness(0.7);
+        }
+        
+        .carousel-caption {
+            background: rgba(0,0,0,0.7);
+            border-radius: 10px;
+            padding: 20px;
+            backdrop-filter: blur(5px);
+            animation: fadeInUp 0.8s ease;
+        }
+        
+        .card {
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(5px);
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.2);
+        }
+        
+        .card-img-top {
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .card:hover .card-img-top {
+            transform: scale(1.05);
+        }
+        
+        .table {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            overflow: hidden;
+            backdrop-filter: blur(5px);
+        }
+        
+        .table thead {
+            background: linear-gradient(135deg, #1a3a5f, #2c5a8c);
+            color: white;
+        }
+        
+        footer {
+            background: rgba(26, 58, 95, 0.95);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 30px 0;
+            margin-top: 50px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #2c5a8c, #1a3a5f);
+            border: none;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #1a3a5f, #0f2a44);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        
+        section {
+            padding: 60px 0;
+        }
+        
+        h2 {
+            color: white;
+            margin-bottom: 30px;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            font-weight: bold;
+        }
+
+        .display-4 {
+            color: white;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.4);
+            font-weight: bold;
+        }
+
+        .lead {
+            color: rgba(255, 255, 255, 0.95);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        hr {
+            background: white;
+            height: 2px;
+            opacity: 0.3;
+        }
+
+        .obrigatorio::after {
+            content: " *";
+            color: #dc3545;
+            font-weight: bold;
+        }
+        
+        .campo-invalido {
+            border-color: #dc3545 !important;
+            background-color: #fff0f0 !important;
+        }
+        
+        .mensagem-erro {
+            color: #dc3545;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+        
+        .alert-custom {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            z-index: 9999;
+            min-width: 300px;
+            animation: slideInRight 0.5s ease;
+            padding: 15px 20px;
+            border-radius: 8px;
+            font-weight: 500;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .alert-success {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            border: none;
+        }
+        
+        .alert-error {
+            background: linear-gradient(135deg, #dc3545, #c82333);
+            color: white;
+            border: none;
+        }
+        
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Cards com efeito de vidro */
+        .card.p-4 {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+        }
+
+        /* Formulário com efeito de vidro */
+        #formContato .form-control, #formContato .form-select {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        #formContato .form-control:focus, #formContato .form-select:focus {
+            background: white;
+            border-color: #2c5a8c;
+            box-shadow: 0 0 0 0.2rem rgba(44, 90, 140, 0.25);
+        }
+
+        /* Botão de fechar alerta */
+        .alert-custom button:hover {
+            opacity: 0.8;
+            transform: scale(1.1);
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            .hero-content p {
+                font-size: 1rem;
+            }
+            .hero-section {
+                background-size: 60% auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Partículas flutuantes -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">⚽ Copa 2026</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#hero">Início</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#sedes">Cidades-sede</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#formato">Formato</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contato">Contato</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section com logo da Copa 2026 -->
+    <section id="hero" class="hero-section" style="padding-top: 0;">
+        <div class="hero-content">
+            <h1>🏆 Copa do Mundo 2026 🏆</h1>
+            <p>Canadá • México • Estados Unidos</p>
+            <p>11 de Junho a 19 de Julho de 2026</p>
+            <a href="#sedes" class="btn btn-primary btn-lg">Saiba Mais</a>
+            <a href="#contato" class="btn btn-outline-light btn-lg">Cadastre-se</a>
+        </div>
+    </section>
+
+    <!-- Introdução -->
+    <div class="container text-center mt-5">
+        <h1 class="display-4">🇨🇦 A maior Copa de todos os tempos! 🇺🇸</h1>
+        <p class="lead">48 seleções, 104 jogos, 16 estádios e 3 países unidos pelo futebol!</p>
+        <hr class="my-4">
+    </div>
+
+    <!-- Cards com cidades-sede -->
+    <section id="sedes">
+        <div class="container">
+            <h2>🏟️ Cidades-sede principais</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <img src="https://mipymag.com.br/wp-content/uploads/2024/02/sofi-stadium-copa-do-mundo.webp" class="card-img-top" alt="Los Angeles">
+                        <div class="card-body">
+                            <h5 class="card-title">Los Angeles</h5>
+                            <p class="card-text">Estádio SoFi, com capacidade para 70.240 torcedores. Será palco de jogos decisivos, incluindo possíveis semifinais.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <img src="https://dicasdecancun.com.br/wp-content/uploads/sites/19/2019/01/azteca-estadium.jpg" class="card-img-top" alt="Cidade do México">
+                        <div class="card-body">
+                            <h5 class="card-title">Cidade do México</h5>
+                            <p class="card-text">Estádio Azteca, lendário palco de duas finais de Copa. Capacidade: 87.523 pessoas.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Toronto_BMO_Field_in_2024.jpg" class="card-img-top" alt="Toronto">
+                        <div class="card-body">
+                            <h5 class="card-title">Toronto</h5>
+                            <p class="card-text">BMO Field expandido para 45.500 lugares. Representará o Canadá com muita energia.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tabela com formato da competição -->
+    <section id="formato" style="background-color: rgba(0,0,0,0.2);">
+        <div class="container">
+            <h2>📊 Formato da Competição</h2>
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover">
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Informação</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Seleções participantes</strong></td>
+                            <td>48 times (aumento de 16 em relação a 2022)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Jogos totais</strong></td>
+                            <td>104 partidas</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Fase de grupos</strong></td>
+                            <td>12 grupos com 4 seleções cada</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Mata-mata</strong></td>
+                            <td>32 times avançam (2 melhores de cada grupo + 8 melhores terceiros)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Estádios utilizados</strong></td>
+                            <td>16 estádios (12 EUA, 2 México, 2 Canadá)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formulário de contato com validação -->
+    <section id="contato">
+        <div class="container">
+            <h2>📧 Fique por dentro</h2>
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="card p-4">
+                        <form id="formContato">
+                            <div class="mb-3">
+                                <label for="nome" class="form-label obrigatorio">Nome completo</label>
+                                <input type="text" class="form-control" id="nome" name="nome">
+                                <div class="mensagem-erro" id="erroNome"></div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="email" class="form-label obrigatorio">E-mail</label>
+                                <input type="email" class="form-control" id="email" name="email" placeholder="exemplo@dominio.com (Gmail, Hotmail, Outlook, Yahoo, etc)">
+                                <div class="mensagem-erro" id="erroEmail"></div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="cidade" class="form-label obrigatorio">Cidade/Estado</label>
+                                <input type="text" class="form-control" id="cidade" name="cidade">
+                                <div class="mensagem-erro" id="erroCidade"></div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="interesse" class="form-label obrigatorio">Principal interesse</label>
+                                <select class="form-select" id="interesse" name="interesse">
+                                    <option value="">Selecione uma opção</option>
+                                    <option value="Ingressos">Ingressos</option>
+                                    <option value="Tabela de jogos">Tabela de jogos</option>
+                                    <option value="Seleção brasileira">Seleção brasileira</option>
+                                    <option value="Cidades-sede">Cidades-sede</option>
+                                </select>
+                                <div class="mensagem-erro" id="erroInteresse"></div>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary w-100">Cadastrar interesse</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Div para mensagens de alerta -->
+    <div id="alertContainer"></div>
+
+    <!-- Rodapé -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>Copa do Mundo 2026</h5>
+                    <p>O torneio que une Canadá, México e Estados Unidos.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Links úteis</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white text-decoration-none">Site oficial FIFA</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Calendário de jogos</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Política de ingressos</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Redes sociais</h5>
+                    <p>Siga-nos para atualizações exclusivas</p>
+                    <div>
+                        <a href="#" class="text-white me-3">📘</a>
+                        <a href="#" class="text-white me-3">🐦</a>
+                        <a href="#" class="text-white me-3">📸</a>
+                    </div>
+                </div>
+            </div>
+            <hr class="mt-4">
+            <p class="text-center mb-0">© 2026 Copa do Mundo - Site demonstrativo com Bootstrap</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Criar partículas flutuantes
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 50;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Tamanho aleatório entre 2px e 6px
+                const size = Math.random() * 4 + 2;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // Posição horizontal aleatória
+                particle.style.left = `${Math.random() * 100}%`;
+                
+                // Duração da animação aleatória entre 5 e 15 segundos
+                const duration = Math.random() * 10 + 5;
+                particle.style.animationDuration = `${duration}s`;
+                
+                // Atraso aleatório
+                particle.style.animationDelay = `${Math.random() * 5}s`;
+                
+                // Opacidade aleatória
+                particle.style.opacity = Math.random() * 0.5 + 0.2;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Chamar função para criar partículas
+        createParticles();
+
+        // Formulário de contato
+        document.getElementById('formContato').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Limpar mensagens de erro anteriores
+            limparErros();
+            
+            // Pegar valores dos campos
+            let nome = document.getElementById('nome').value.trim();
+            let email = document.getElementById('email').value.trim().toLowerCase();
+            let cidade = document.getElementById('cidade').value.trim();
+            let interesse = document.getElementById('interesse').value;
+            
+            let isValid = true;
+            
+            // Validar nome
+            if (nome === '') {
+                mostrarErro('erroNome', '❌ Por favor, digite seu nome completo');
+                document.getElementById('nome').classList.add('campo-invalido');
+                isValid = false;
+            } else if (nome.length < 3) {
+                mostrarErro('erroNome', '❌ Nome deve ter pelo menos 3 caracteres');
+                document.getElementById('nome').classList.add('campo-invalido');
+                isValid = false;
+            } else if (nome.length > 100) {
+                mostrarErro('erroNome', '❌ Nome muito longo (máximo 100 caracteres)');
+                document.getElementById('nome').classList.add('campo-invalido');
+                isValid = false;
+            } else {
+                document.getElementById('nome').classList.remove('campo-invalido');
+            }
+            
+            // Validar email
+            if (email === '') {
+                mostrarErro('erroEmail', '❌ Por favor, digite seu e-mail');
+                document.getElementById('email').classList.add('campo-invalido');
+                isValid = false;
+            } else if (!email.includes('@')) {
+                mostrarErro('erroEmail', '❌ E-mail inválido: falta o "@"');
+                document.getElementById('email').classList.add('campo-invalido');
+                isValid = false;
+            } else if (!email.includes('.')) {
+                mostrarErro('erroEmail', '❌ E-mail inválido: falta o ponto (.) após o domínio');
+                document.getElementById('email').classList.add('campo-invalido');
+                isValid = false;
+            } else if (email.startsWith('@') || email.endsWith('@')) {
+                mostrarErro('erroEmail', '❌ E-mail inválido: o @ não pode estar no início ou no fim');
+                document.getElementById('email').classList.add('campo-invalido');
+                isValid = false;
+            } else if (email.split('@').length - 1 !== 1) {
+                mostrarErro('erroEmail', '❌ E-mail inválido: só pode ter um "@"');
+                document.getElementById('email').classList.add('campo-invalido');
+                isValid = false;
+            } else {
+                let regexEmail = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+                if (!regexEmail.test(email)) {
+                    mostrarErro('erroEmail', '❌ E-mail inválido. Use um formato válido (exemplo@dominio.com)');
+                    document.getElementById('email').classList.add('campo-invalido');
+                    isValid = false;
+                } else {
+                    document.getElementById('email').classList.remove('campo-invalido');
+                }
+            }
+            
+            // Validar cidade
+            if (cidade === '') {
+                mostrarErro('erroCidade', '❌ Por favor, digite sua cidade/estado');
+                document.getElementById('cidade').classList.add('campo-invalido');
+                isValid = false;
+            } else if (cidade.length < 3) {
+                mostrarErro('erroCidade', '❌ Cidade/estado deve ter pelo menos 3 caracteres');
+                document.getElementById('cidade').classList.add('campo-invalido');
+                isValid = false;
+            } else {
+                document.getElementById('cidade').classList.remove('campo-invalido');
+            }
+            
+            // Validar interesse
+            if (interesse === '') {
+                mostrarErro('erroInteresse', '❌ Por favor, selecione seu principal interesse');
+                document.getElementById('interesse').classList.add('campo-invalido');
+                isValid = false;
+            } else {
+                document.getElementById('interesse').classList.remove('campo-invalido');
+            }
+            
+            // Se tudo estiver válido
+            if (isValid) {
+                let dados = {
+                    nome: nome,
+                    email: email,
+                    cidade: cidade,
+                    interesse: interesse,
+                    dataCadastro: new Date().toLocaleString('pt-BR')
+                };
+                
+                console.log('✅ Dados enviados com sucesso:', dados);
+                mostrarAlerta('✅ Cadastro realizado com sucesso! Em breve você receberá novidades da Copa 2026 no seu e-mail ' + email, 'success');
+                document.getElementById('formContato').reset();
+                document.querySelectorAll('.campo-invalido').forEach(campo => {
+                    campo.classList.remove('campo-invalido');
+                });
+            } else {
+                mostrarAlerta('❌ Por favor, corrija os erros no formulário antes de enviar.', 'error');
+            }
+        });
+        
+        function mostrarErro(idErro, mensagem) {
+            let elementoErro = document.getElementById(idErro);
+            elementoErro.textContent = mensagem;
+            elementoErro.style.display = 'block';
+        }
+        
+        function limparErros() {
+            let erros = document.querySelectorAll('.mensagem-erro');
+            erros.forEach(erro => {
+                erro.style.display = 'none';
+                erro.textContent = '';
+            });
+        }
+        
+        function mostrarAlerta(mensagem, tipo) {
+            let alertContainer = document.getElementById('alertContainer');
+            let alerta = document.createElement('div');
+            alerta.className = `alert-custom alert-${tipo}`;
+            alerta.innerHTML = `
+                ${mensagem}
+                <button onclick="this.parentElement.remove()" style="float: right; background: none; border: none; color: white; font-size: 20px; cursor: pointer; font-weight: bold;">&times;</button>
+            `;
+            alertContainer.appendChild(alerta);
+            setTimeout(() => {
+                if (alerta) {
+                    alerta.remove();
+                }
+            }, 5000);
+        }
+        
+        document.getElementById('nome').addEventListener('input', function() {
+            this.classList.remove('campo-invalido');
+            document.getElementById('erroNome').style.display = 'none';
+        });
+        
+        document.getElementById('email').addEventListener('input', function() {
+            this.classList.remove('campo-invalido');
+            document.getElementById('erroEmail').style.display = 'none';
+        });
+        
+        document.getElementById('cidade').addEventListener('input', function() {
+            this.classList.remove('campo-invalido');
+            document.getElementById('erroCidade').style.display = 'none';
+        });
+        
+        document.getElementById('interesse').addEventListener('change', function() {
+            this.classList.remove('campo-invalido');
+            document.getElementById('erroInteresse').style.display = 'none';
+        });
+    </script>
+</body>
+</html>
